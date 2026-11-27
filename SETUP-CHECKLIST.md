@@ -3,18 +3,10 @@
 This checklist is for the final public setup. Placeholder values are intentionally not real, and
 the portfolio will hide WhatsApp, email, or social controls until their values are supplied.
 
-## 1. WhatsApp number — [OWNER TO CONFIRM]
+## 1. WhatsApp number — configured
 
-Provide the business WhatsApp number as international digits only:
-
-```text
-2348012345678
-```
-
-Do not include `+`, spaces, or hyphens. Put it in
-[assets/js/site-config.js](assets/js/site-config.js) as `whatsappNumber`.
-
-Until it is replaced, WhatsApp buttons are hidden and a clear browser-console warning is shown.
+The WhatsApp button is configured with the number you supplied. Before launch, click it on the
+live site and confirm it opens the right WhatsApp account.
 
 ## 2. WhatsApp message wording — [OWNER TO CONFIRM]
 
@@ -38,18 +30,12 @@ hello@yourbusiness.com
 Put it in `contactEmail`. Until it is replaced, the email button is hidden and a
 browser-console warning is shown.
 
-## 4. Social profiles — [OWNER TO CONFIRM]
+## 4. Social profiles
 
-Provide the full profile URLs, including `https://`, for each network you use:
-
-- X: `https://x.com/yourname`
-- Threads: `https://www.threads.net/@yourname`
-- TikTok: `https://www.tiktok.com/@yourname`
-- GitHub: `https://github.com/yourname`
-
-Put them in the `social` object in
-[assets/js/site-config.js](assets/js/site-config.js). Networks left as `REPLACE_ME`
-are removed from the footer.
+X and GitHub are configured with the links supplied. Confirm that both open the right profiles.
+Add Threads or TikTok in the `social` object in
+[assets/js/site-config.js](assets/js/site-config.js) if you want them. Networks left as
+`REPLACE_ME` are removed from the footer.
 
 ## 5. Profile photo — [OWNER TO CONFIRM]
 

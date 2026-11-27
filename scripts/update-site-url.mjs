@@ -45,7 +45,7 @@ await updatePage(
   new URL("../index.html", import.meta.url),
   rootUrl,
   "Tuoyo Esimaje | Websites for growing businesses",
-  "Clean, mobile-friendly business websites with WhatsApp enquiries built in.",
+  "Business websites, landing pages and online stores. Based in Warri, Nigeria.",
 );
 await updatePage(
   new URL("../privacy/index.html", import.meta.url),
