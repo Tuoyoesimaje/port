@@ -13,7 +13,7 @@
   </head>
   <body>
     <div class="demo-banner" data-demo-banner>
-      Demonstration concept by Tuoyo Esimaje, not a real business
+      Demonstration concept, not a real business
       <a href="/">Back to portfolio</a>
     </div>
     <header class="homes-header">
@@ -51,7 +51,7 @@
         />
         <div class="homes-hero-shade"></div>
         <div class="container homes-hero-copy reveal">
-          <p>Homes selected across Lagos</p>
+          <p>Sample homes across Lagos</p>
           <h1>Find the place that fits.</h1>
         </div>
       </section>
@@ -83,8 +83,9 @@
       <section class="listings container" id="listings">
         <div class="listings-heading">
           <div>
-            <h2 class="reveal">Available homes</h2>
-            <p id="result-count" role="status">4 homes</p>
+            <h2 class="reveal">Sample listings</h2>
+            <p>All properties, details and prices below are fictional examples.</p>
+            <p id="result-count" role="status" aria-live="polite">4 sample listings</p>
           </div>
           <label
             >Sort<select id="price-sort">
@@ -113,7 +114,7 @@
                 alt="Residential house exterior"
               />
               <h3>Lekki</h3>
-              <p>Waterfront living and newer estates.</p>
+              <p>Sample neighbourhood note for this concept.</p>
             </article>
             <article class="area-card reveal">
               <img
@@ -125,7 +126,7 @@
                 alt="House in a quiet residential estate"
               />
               <h3>Ikeja</h3>
-              <p>Established streets and central access.</p>
+              <p>Sample neighbourhood note for this concept.</p>
             </article>
             <article class="area-card reveal">
               <img
@@ -137,7 +138,7 @@
                 alt="Bright apartment living room"
               />
               <h3>Yaba</h3>
-              <p>Connected, lively and practical.</p>
+              <p>Sample neighbourhood note for this concept.</p>
             </article>
           </div>
         </div>
@@ -156,11 +157,11 @@
                 autocomplete="name"
                 required /></label
             ><label for="inspection-phone"
-              >Phone placeholder<input
+              >Phone (demo only)<input
                 id="inspection-phone"
                 name="phone"
+                type="tel"
                 autocomplete="tel"
-                placeholder="+234 XXX XXX XXXX"
                 required /></label
             ><label for="inspection-property" class="wide"
               >Property<select id="inspection-property">
@@ -169,8 +170,11 @@
                 <option>Apartment in Yaba</option>
                 <option>House in Ikeja GRA</option>
               </select></label
-            ><button type="submit" data-preview-outbound>Request inspection</button>
-            <p class="inspection-status" role="status"></p>
+            ><button type="button" data-preview-outbound>Request inspection</button>
+            <p class="demo-form-note">
+              Demo only. Nothing is sent or stored. Do not enter real personal information.
+            </p>
+            <p class="inspection-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>

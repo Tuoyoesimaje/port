@@ -305,6 +305,7 @@ body {
 }
 .enquire .wide,
 .enquire button,
+.enquire .demo-form-note,
 .form-status {
   grid-column: 1/-1;
 }

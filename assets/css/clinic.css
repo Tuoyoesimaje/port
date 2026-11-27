@@ -332,6 +332,7 @@ body {
 }
 .appointment .wide,
 .appointment button,
+.appointment .demo-form-note,
 .appointment-status {
   grid-column: 1/-1;
 }

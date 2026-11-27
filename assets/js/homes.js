@@ -66,7 +66,7 @@ function render(items) {
   grid.innerHTML = items
     .map(
       (item) =>
-        `<article class="property-card reveal is-visible"><button type="button" data-property="${item.id}" aria-label="View ${item.title} in ${item.area}"><img src="${item.image}" width="1600" height="1067" loading="lazy" decoding="async" alt="${item.alt}"><div class="property-copy"><p class="area">${item.area}</p><p class="price">${naira.format(item.price)}${item.period}</p><h3>${item.title}</h3><p class="meta"><span>${item.beds} beds</span><span>${item.baths} baths</span><span>${item.size}</span></p></div></button></article>`,
+        `<article class="property-card reveal is-visible"><button type="button" data-property="${item.id}" aria-label="View ${item.title} in ${item.area}"><img src="${item.image}" width="1600" height="1067" loading="lazy" decoding="async" alt="${item.alt}"><div class="property-copy">        <p class="area">${item.area} · Sample listing</p><p class="price">${naira.format(item.price)}${item.period}</p><h3>${item.title}</h3><p class="meta"><span>${item.beds} beds</span><span>${item.baths} baths</span><span>${item.size}</span></p></div></button></article>`,
     )
     .join("");
 }
@@ -104,7 +104,7 @@ filterForm.addEventListener("submit", (event) => {
       });
     }
     document.querySelector("#result-count").textContent =
-      `${items.length} ${items.length === 1 ? "home" : "homes"}`;
+      `${items.length} sample ${items.length === 1 ? "listing" : "listings"}`;
   }, 150);
 });
 document.querySelector("#price-sort").addEventListener("change", () => filterForm.requestSubmit());
@@ -138,14 +138,16 @@ dialog.addEventListener("cancel", (event) => {
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
-document.querySelector("#inspection-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.checkValidity()) {
-    form.querySelector(":invalid")?.focus();
+document.querySelector("#inspection-form button").addEventListener("click", (event) => {
+  const form = event.currentTarget.closest("form");
+  const invalidField = [...form.querySelectorAll("[required]")].find(
+    (field) => !field.checkValidity(),
+  );
+  if (invalidField) {
+    form.querySelector(".inspection-status").textContent = "Please complete the required fields.";
+    invalidField.focus();
     return;
   }
-  form.querySelector(".inspection-status").textContent =
-    "Demo only: nothing was sent. Open the full website to request a real inspection.";
+  form.querySelector(".inspection-status").textContent = "Demo only. Nothing was sent or stored.";
   form.reset();
 });

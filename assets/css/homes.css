@@ -32,7 +32,7 @@ body {
 .homes-brand span {
   display: block;
   font-size: 11px;
-  color: #66706b;
+  color: #5f6964;
   letter-spacing: 0.34em;
 }
 .homes-nav nav {
@@ -79,7 +79,7 @@ body {
 .homes-brand span {
   display: block;
   font-size: 11px;
-  color: #66706b;
+  color: #5f6964;
   letter-spacing: 0.34em;
 }
 .homes-nav nav {
@@ -314,6 +314,7 @@ body {
 }
 .inspection .wide,
 .inspection button,
+.inspection .demo-form-note,
 .inspection-status {
   grid-column: 1/-1;
 }

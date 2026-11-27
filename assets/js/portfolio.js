@@ -19,11 +19,17 @@ function initHeader() {
   });
 
   function setMenu(open) {
+    const wasOpen = menu.classList.contains("o");
     menu.classList.toggle("o", open);
     menu.inert = !open;
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      menu.querySelector("a[href]:not([hidden])")?.focus();
+    } else if (wasOpen) {
+      menuToggle.focus();
+    }
   }
 
   menuToggle.addEventListener("click", () => {
@@ -35,6 +41,22 @@ function initHeader() {
   });
 
   window.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && menu.classList.contains("o")) {
+      const focusableLinks = [...menu.querySelectorAll("a[href]:not([hidden])")];
+      const firstLink = focusableLinks[0];
+      const lastLink = focusableLinks[focusableLinks.length - 1];
+      if (!menu.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastLink : firstLink)?.focus();
+      } else if (event.shiftKey && document.activeElement === firstLink) {
+        event.preventDefault();
+        lastLink?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastLink) {
+        event.preventDefault();
+        firstLink?.focus();
+      }
+      return;
+    }
     if (event.key === "Escape" && menu.classList.contains("o")) {
       setMenu(false);
       menuToggle.focus();

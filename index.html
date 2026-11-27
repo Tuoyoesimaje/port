@@ -8,22 +8,28 @@
       name="description"
       content="Clean, mobile-friendly business websites with WhatsApp enquiries built in. Based in Warri, Nigeria."
     />
-    <link rel="canonical" href="https://REPLACE_ME.example/" />
+    <link rel="canonical" href="https://replace_me.netlify.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Tuoyo Esimaje | Websites for growing businesses" />
     <meta
       property="og:description"
       content="Clean, mobile-friendly business websites with WhatsApp enquiries built in."
     />
-    <meta property="og:url" content="https://REPLACE_ME.example/" />
-    <meta property="og:image" content="https://REPLACE_ME.example/assets/img/og-image.png" />
+    <meta property="og:url" content="https://replace_me.netlify.app/" />
+    <meta property="og:image" content="https://replace_me.netlify.app/assets/img/og-image.png" />
+    <meta
+      property="og:image:alt"
+      content="Portfolio preview showing sample websites for a school, clinic and real estate concept."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tuoyo Esimaje | Websites for growing businesses" />
     <meta
       name="twitter:description"
       content="Clean, mobile-friendly business websites with WhatsApp enquiries built in."
     />
-    <meta name="twitter:image" content="https://REPLACE_ME.example/assets/img/og-image.png" />
+    <meta name="twitter:image" content="https://replace_me.netlify.app/assets/img/og-image.png" />
+    <!-- Google Search Console: paste the verification value from the property settings here. -->
+    <!-- <meta name="google-site-verification" content="[OWNER TO CONFIRM]" /> -->
     <meta name="theme-color" content="#f2f5f1" />
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,6 +41,22 @@
 
     <link rel="stylesheet" href="/assets/css/shared.css" />
     <link rel="stylesheet" href="/assets/css/portfolio.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Tuoyo Esimaje",
+        "description": "Web development services for business websites and landing pages.",
+        "url": "https://replace_me.netlify.app/",
+        "areaServed": "Nigeria",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Warri",
+          "addressRegion": "Delta State",
+          "addressCountry": "NG"
+        }
+      }
+    </script>
   </head>
   <body>
     <svg width="0" height="0" aria-hidden="true" class="inline-bb6a43fd">
@@ -171,9 +193,9 @@
           <div>
             <h2 id="hh" class="rv">Customers shouldn’t have to message you for the basics.</h2>
             <p class="rv">
-              If people find you through Instagram, WhatsApp or word of mouth, they still ask the
-              same questions: what you offer, where you are, how to book. A website answers them
-              once, in one place.
+              If people find you through Instagram, WhatsApp or word of mouth, they may ask similar
+              things about what you offer, where you are and how to get in touch. A website can
+              bring those details together in one place.
             </p>
           </div>
           <ul class="ix" data-st>
@@ -404,7 +426,7 @@
             </p>
           </div>
           <div class="app rv" role="img" aria-label="Sample screen from the Doc JS Laundry app">
-            <h4>Today’s orders</h4>
+            <h3>Today’s orders</h3>
             <div class="tb"><span>All</span><span>Washing</span><span>Ready</span></div>
             <div class="od">
               <div><b>Order 0142</b><em>Shirts, 6 items</em></div>
@@ -580,7 +602,7 @@
               practical suggestion on where to start.
             </p>
             <div class="cta rv">
-              <a class="btn y" href="#" data-wa
+              <a class="btn y" href="/privacy/" data-wa
                 >Chat on WhatsApp <svg class="i"><use href="#ch" /></svg></a
               ><a class="btn o" href="mailto:EMAIL_PLACEHOLDER@example.com" data-mail
                 >Send an email <svg class="i"><use href="#ml" /></svg
@@ -603,19 +625,19 @@
               <input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
             </p>
             <div class="half">
-              <label for="n">Your name</label
+              <label for="n">Your name (required)</label
               ><input id="n" name="name" autocomplete="name" required />
             </div>
             <div class="half">
-              <label for="bn">Business name</label
+              <label for="bn">Business name (optional)</label
               ><input id="bn" name="business_name" autocomplete="organization" />
             </div>
             <div class="half">
-              <label for="phone">Phone or WhatsApp number</label
+              <label for="phone">Phone or WhatsApp number (required)</label
               ><input id="phone" name="phone" type="tel" autocomplete="tel" required />
             </div>
             <div class="f">
-              <label for="bt">Type of business</label
+              <label for="bt">Type of business (optional)</label
               ><select id="bt" name="business_type">
                 <option>School or tutorial centre</option>
                 <option>Clinic or healthcare</option>
@@ -627,7 +649,7 @@
               </select>
             </div>
             <div class="f">
-              <label for="m">What should the website do for your business?</label
+              <label for="m">What should the website do for your business? (required)</label
               ><textarea id="m" name="message" required></textarea>
             </div>
             <div class="f">
@@ -635,7 +657,10 @@
                 Send enquiry <svg class="i"><use href="#ar" /></svg>
               </button>
             </div>
-            <p class="privacy-note">Your details are only used to reply to your enquiry.</p>
+            <p class="privacy-note">
+              By sending this, you agree that I may use your details to reply to your enquiry. See
+              the <a href="/privacy/">Privacy notice</a>.
+            </p>
             <p class="fm" id="fm" role="status"></p>
           </form>
         </div>
@@ -650,6 +675,11 @@
         </div>
         <div>
           <ul class="so" data-social-links></ul>
+          <a href="/privacy/">Privacy notice</a>
+          <small
+            >Credits: Google Fonts and Pexels demo imagery. Photo credits appear on the demo
+            sites.</small
+          >
         </div>
       </div>
     </footer>

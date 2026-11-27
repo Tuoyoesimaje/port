@@ -16,7 +16,7 @@
   </head>
   <body>
     <div class="demo-banner" data-demo-banner>
-      Demonstration concept by Tuoyo Esimaje, not a real business
+      Demonstration concept, not a real business
       <a href="/">Back to portfolio</a>
     </div>
     <header class="school-header">
@@ -198,19 +198,12 @@
           </div>
           <form id="school-enquiry" class="reveal">
             <div>
-              <label for="school-name">Your name</label
+              <label for="school-name">Your name (required)</label
               ><input id="school-name" name="name" autocomplete="name" required />
             </div>
             <div>
-              <label for="school-email">Email</label
-              ><input
-                id="school-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                placeholder="Email placeholder"
-                required
-              />
+              <label for="school-email">Email (required)</label
+              ><input id="school-email" name="email" type="email" autocomplete="email" required />
             </div>
             <div class="wide">
               <label for="school-interest">Programme</label
@@ -220,8 +213,11 @@
                 <option>Junior Secondary</option>
               </select>
             </div>
-            <button class="school-button" type="submit" data-preview-outbound>Book a visit</button>
-            <p class="form-status" role="status"></p>
+            <button class="school-button" type="button" data-preview-outbound>Book a visit</button>
+            <p class="demo-form-note">
+              Demo only. Nothing is sent or stored. Do not enter real personal information.
+            </p>
+            <p class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>

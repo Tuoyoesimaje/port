@@ -1,7 +1,5 @@
 (() => {
   const preview = new URLSearchParams(location.search).get("preview") === "1";
-  const banner = document.querySelector("[data-demo-banner]");
-  if (banner) banner.hidden = preview;
   const toast = document.createElement("div");
   toast.className = "toast";
   toast.setAttribute("role", "status");
@@ -39,11 +37,17 @@
   const menu = menuButton?.closest("header")?.querySelector("nav");
   if (menuButton && menu) {
     const setMenu = (open) => {
+      const wasOpen = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       menu.classList.toggle("is-open", open);
       document.body.style.overflow = open ? "hidden" : "";
       menuButton.classList.toggle("is-open", open);
+      if (open) {
+        menu.querySelector("a[href]:not([hidden])")?.focus();
+      } else if (wasOpen) {
+        menuButton.focus();
+      }
     };
     menuButton.addEventListener("click", () =>
       setMenu(menuButton.getAttribute("aria-expanded") !== "true"),
@@ -52,6 +56,22 @@
       .querySelectorAll("a")
       .forEach((link) => link.addEventListener("click", () => setMenu(false)));
     addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && menuButton.getAttribute("aria-expanded") === "true") {
+        const menuLinks = [...menu.querySelectorAll("a[href]:not([hidden])")];
+        const firstLink = menuLinks[0];
+        const lastLink = menuLinks[menuLinks.length - 1];
+        if (!menu.contains(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? lastLink : firstLink)?.focus();
+        } else if (event.shiftKey && document.activeElement === firstLink) {
+          event.preventDefault();
+          lastLink?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault();
+          firstLink?.focus();
+        }
+        return;
+      }
       if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
         setMenu(false);
         menuButton.focus();

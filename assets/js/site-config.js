@@ -11,5 +11,5 @@ window.SITE_CONFIG = Object.freeze({
     tiktok: "REPLACE_ME",
     github: "REPLACE_ME",
   },
-  siteUrl: "https://REPLACE_ME.example/",
+  siteUrl: "https://REPLACE_ME.netlify.app/",
 });
