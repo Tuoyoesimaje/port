@@ -1,6 +1,11 @@
 .policy-page {
   background:
-    radial-gradient(ellipse at 86% 2%, rgba(201, 230, 214, 0.45), transparent 34rem), var(--bg);
+    radial-gradient(
+      ellipse at 86% 2%,
+      rgba(201, 230, 214, 0.45),
+      transparent 34rem
+    ),
+    var(--bg);
 }
 .policy-section-wrap {
   padding-block: clamp(44px, 7vw, 88px);
