@@ -1,192 +1,348 @@
-const CONFIG = {
-  whatsapp: "234XXXXXXXXXX",
-  email: "EMAIL_PLACEHOLDER@example.com",
-  msg: "Hello Tuoyo, I saw your portfolio and I would like to discuss a website for my business.",
-};
-const $ = (s) => document.querySelector(s),
-  $$ = (s, r = document) => [...r.querySelectorAll(s)];
-document.documentElement.classList.add("js");
-const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let tt;
-const toast = (t) => {
-  const e = $("#ts");
-  e.textContent = t;
-  e.classList.add("o");
-  clearTimeout(tt);
-  tt = setTimeout(() => e.classList.remove("o"), 3200);
-};
-const L = (a, f) => a.map(f).join("");
-const hd = $(".hd"),
-  mm = $("#mm"),
-  mb = $(".mb");
-addEventListener("scroll", () => hd.classList.toggle("sc", scrollY > 8), { passive: true });
-function menu(o) {
-  mm.classList.toggle("o", o);
-  mm.inert = !o;
-  mb.setAttribute("aria-expanded", o);
-  mb.setAttribute("aria-label", o ? "Close menu" : "Open menu");
-  document.body.style.overflow = o ? "hidden" : "";
+const config = window.SITE_CONFIG;
+
+function isRealValue(value, kind) {
+  if (typeof value !== "string") return false;
+  if (value.includes("REPLACE_ME")) return false;
+  if (kind === "whatsapp") return /^\d{8,15}$/.test(value);
+  if (kind === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  if (kind === "url") return /^https?:\/\//.test(value);
+  return value.trim().length > 0;
 }
-mb.onclick = () => menu(!mm.classList.contains("o"));
-mm.querySelectorAll("a").forEach((a) => (a.onclick = () => menu(false)));
-addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && mm.classList.contains("o")) {
-    menu(false);
-    mb.focus();
+
+function initHeader() {
+  const header = document.querySelector(".hd");
+  const menu = document.querySelector("#mm");
+  const menuToggle = document.querySelector(".mb");
+
+  window.addEventListener("scroll", () => header.classList.toggle("sc", window.scrollY > 8), {
+    passive: true,
+  });
+
+  function setMenu(open) {
+    menu.classList.toggle("o", open);
+    menu.inert = !open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
   }
-});
-matchMedia("(min-width:901px)").onchange = (e) => e.matches && menu(false);
-$$("[data-st]").forEach((g) =>
-  [...g.children].forEach((c, i) => c.style.setProperty("--dl", i * 60 + "ms")),
-);
-const io = new IntersectionObserver(
-  (es) =>
-    es.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }
-    }),
-  { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
-);
-$$(".rv,.wa").forEach((e) => io.observe(e));
-const st = $("#stage");
-if (!rm && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  let f;
-  $(".hero").addEventListener("pointermove", (e) => {
-    cancelAnimationFrame(f);
-    f = requestAnimationFrame(() => {
-      const r = st.getBoundingClientRect();
-      st.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5) * 18);
-      st.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5) * 14);
+
+  menuToggle.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("o"));
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("o")) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+    if (event.matches) setMenu(false);
+  });
+}
+
+function initProfilePhotos() {
+  document.querySelectorAll("[data-profile-photo]").forEach((photo) => {
+    photo.addEventListener("error", () => photo.classList.add("is-missing"));
+  });
+}
+
+function initScrollReveal() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealItems = document.querySelectorAll(".rv, .wa");
+
+  if (reducedMotion) {
+    revealItems.forEach((item) => item.classList.add("in", "is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in", "is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
+}
+
+function initHeroParallax() {
+  const stage = document.querySelector("#stage");
+  const hero = document.querySelector(".hero");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!stage || !hero || !finePointer || reducedMotion) return;
+
+  let frame;
+  hero.addEventListener("pointermove", (event) => {
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      const bounds = stage.getBoundingClientRect();
+      stage.style.setProperty("--px", ((event.clientX - bounds.left) / bounds.width - 0.5) * 18);
+      stage.style.setProperty("--py", ((event.clientY - bounds.top) / bounds.height - 0.5) * 14);
     });
   });
 }
-const tl = $("#tl"),
-  steps = $$(".st");
-function prog() {
-  const r = tl.getBoundingClientRect(),
-    p = Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / r.height));
-  tl.style.setProperty("--p", p);
-  steps.forEach((s) => {
-    s.classList.toggle("on", s.getBoundingClientRect().top < innerHeight * 0.62);
+
+function initTimeline() {
+  const timeline = document.querySelector("#tl");
+  if (!timeline) return;
+
+  const steps = [...timeline.querySelectorAll(".st")];
+
+  function updateTimeline() {
+    const bounds = timeline.getBoundingClientRect();
+    const progress = Math.min(
+      1,
+      Math.max(0, (window.innerHeight * 0.62 - bounds.top) / bounds.height),
+    );
+    timeline.style.setProperty("--p", progress);
+    steps.forEach((step) => {
+      step.classList.toggle("on", step.getBoundingClientRect().top < window.innerHeight * 0.62);
+    });
+  }
+
+  window.addEventListener("scroll", updateTimeline, { passive: true });
+  window.addEventListener("resize", updateTimeline);
+  updateTimeline();
+}
+
+function initFaq() {
+  document.querySelectorAll("#faq button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".q");
+      const open = !item.classList.contains("o");
+      item.classList.toggle("o", open);
+      button.setAttribute("aria-expanded", String(open));
+    });
   });
 }
-addEventListener("scroll", prog, { passive: true });
-addEventListener("resize", prog);
-prog();
-$$("#faq button").forEach(
-  (b) =>
-    (b.onclick = () => {
-      const q = b.closest(".q"),
-        o = !q.classList.contains("o");
-      q.classList.toggle("o", o);
-      b.setAttribute("aria-expanded", o);
-    }),
-);
-const dlg = $("#dlg"),
-  mw = $("#mw"),
-  full = $("#full-site");
-const urls = { school: "./school/", clinic: "./clinic/", homes: "./homes/" };
-let cur = "school",
-  dev = "d",
-  trigger = null;
-function draw() {
-  mw.innerHTML = `<div class="preview-loading" role="status">Loading website…</div><div class="preview-frame ${dev === "p" ? "phone" : ""}"><iframe title="${cur} website preview" loading="lazy"></iframe></div>`;
-  const frame = mw.querySelector("iframe"),
-    wrap = mw.querySelector(".preview-frame"),
-    load = mw.querySelector(".preview-loading");
-  frame.onload = () => load.remove();
-  frame.src = urls[cur] + "?preview=1";
-  wrap.classList.toggle("phone", dev === "p");
-  full.href = urls[cur];
-  full.setAttribute(
-    "aria-label",
-    "View full " + { school: "school", clinic: "clinic", homes: "real estate" }[cur] + " website",
-  );
-  dlg
-    .querySelectorAll("[data-c]")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === cur));
-  dlg
-    .querySelectorAll("[data-d]")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === dev));
-}
-$$("[data-open]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      trigger = b;
-      cur = b.dataset.open;
-      draw();
-      dlg.showModal();
-      document.body.style.overflow = "hidden";
-    }),
-);
-$$(".wkS").forEach((s) =>
-  s.addEventListener("click", (e) => {
-    if (!e.target.closest("button")) s.querySelector(".ex").click();
-  }),
-);
-dlg.addEventListener("click", (e) => {
-  const t = e.target;
-  if (t === dlg || t.closest(".x") || t.closest("[data-close]")) dlg.close();
-  else if (t.dataset.c) {
-    cur = t.dataset.c;
-    draw();
-  } else if (t.dataset.d) {
-    dev = t.dataset.d;
-    draw();
-  }
-});
-dlg.addEventListener("cancel", (e) => {
-  e.preventDefault();
-  dlg.close();
-});
-dlg.addEventListener("close", () => {
-  document.body.style.overflow = "";
-  mw.innerHTML = "";
-  if (trigger) trigger.focus();
-});
-const wa = () =>
-  /X/.test(CONFIG.whatsapp)
-    ? toast("Prototype: WhatsApp number not set yet. Add it in CONFIG.")
-    : window.open(
-        "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.msg),
-        "_blank",
-        "noopener",
-      );
-$$("[data-wa]").forEach(
-  (a) =>
-    (a.onclick = (e) => {
-      e.preventDefault();
-      wa();
-    }),
-);
-$$("[data-mail]").forEach(
-  (a) =>
-    (a.onclick = (e) => {
-      if (/PLACEHOLDER/.test(CONFIG.email)) {
-        e.preventDefault();
-        toast("Prototype: email address not set yet.");
-      }
-    }),
-);
-$$("[data-ph]").forEach((a) => {
-  a.setAttribute("aria-label", a.textContent + " (placeholder link)");
-  a.onclick = (e) => {
-    e.preventDefault();
-    toast("Placeholder: add your " + a.textContent + " link.");
+
+function initPreviewDialog() {
+  const dialog = document.querySelector("#dlg");
+  const preview = document.querySelector("#mw");
+  const fullLink = document.querySelector("#full-site");
+  const urls = {
+    school: "/school/",
+    clinic: "/clinic/",
+    homes: "/homes/",
   };
-});
-$("#f").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.target,
-    fm = $("#fm");
-  if (!f.checkValidity()) {
-    fm.textContent = "Please add your name and a short message.";
-    (f.querySelector(":invalid") || f).focus();
+  let concept = "school";
+  let device = "d";
+  let trigger = null;
+
+  function drawPreview() {
+    preview.innerHTML = `
+      <div class="preview-loading" role="status">Loading website…</div>
+      <div class="preview-frame ${device === "p" ? "phone" : ""}">
+        <iframe title="${concept} website preview" loading="lazy"></iframe>
+      </div>`;
+    const frame = preview.querySelector("iframe");
+    const frameWrap = preview.querySelector(".preview-frame");
+    const loading = preview.querySelector(".preview-loading");
+    frame.addEventListener("load", () => loading.remove(), { once: true });
+    frame.src = `${urls[concept]}?preview=1`;
+    frameWrap.classList.toggle("phone", device === "p");
+    fullLink.href = urls[concept];
+    fullLink.setAttribute(
+      "aria-label",
+      `View full ${concept === "homes" ? "real estate" : concept} website`,
+    );
+    dialog
+      .querySelectorAll("[data-c]")
+      .forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.c === concept)),
+      );
+    dialog
+      .querySelectorAll("[data-d]")
+      .forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.d === device)),
+      );
+  }
+
+  document.querySelectorAll("[data-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      trigger = button;
+      concept = button.dataset.open;
+      drawPreview();
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  document.querySelectorAll(".wkS").forEach((visual) => {
+    visual.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) visual.querySelector(".ex").click();
+    });
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (
+      event.target === dialog ||
+      event.target.closest(".x") ||
+      event.target.closest("[data-close]")
+    ) {
+      dialog.close();
+    } else if (event.target.dataset.c) {
+      concept = event.target.dataset.c;
+      drawPreview();
+    } else if (event.target.dataset.d) {
+      device = event.target.dataset.d;
+      drawPreview();
+    }
+  });
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = "";
+    preview.innerHTML = "";
+    if (trigger) trigger.focus();
+  });
+}
+
+function initContactLinks() {
+  const hasWhatsApp = isRealValue(config.whatsappNumber, "whatsapp");
+  const hasEmail = isRealValue(config.contactEmail, "email");
+
+  if (!hasWhatsApp) {
+    console.warn("SITE_CONFIG: whatsappNumber is not configured.");
+  } else {
+    document.querySelectorAll("[data-wa]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const message = link.dataset.waMessage || config.whatsappMessage;
+        window.open(
+          `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`,
+          "_blank",
+          "noopener",
+        );
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-wa]").forEach((link) => {
+    if (!hasWhatsApp) link.hidden = true;
+  });
+
+  if (!hasEmail) {
+    console.warn("SITE_CONFIG: contactEmail is not configured.");
+  }
+  document.querySelectorAll("[data-mail]").forEach((link) => {
+    if (!hasEmail) {
+      link.hidden = true;
+      return;
+    }
+    link.href = `mailto:${config.contactEmail}?subject=${encodeURIComponent(
+      "Website enquiry",
+    )}&body=${encodeURIComponent("Hello Tuoyo,\n\n")}`;
+  });
+}
+
+function initSocialLinks() {
+  const labels = { x: "X", threads: "Threads", tiktok: "TikTok", github: "GitHub" };
+  const list = document.querySelector("[data-social-links]");
+  if (!list) return;
+
+  Object.entries(labels).forEach(([key, label]) => {
+    const url = config.social[key];
+    if (!isRealValue(url, "url")) return;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    item.append(link);
+    list.append(item);
+  });
+}
+
+function initContactForm() {
+  const form = document.querySelector("#f");
+  if (!form) return;
+  const status = document.querySelector("#fm");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const invalidField = [...form.querySelectorAll("[required]")].find(
+      (field) => !field.checkValidity(),
+    );
+
+    if (invalidField) {
+      status.textContent = "Please complete the required fields.";
+      invalidField.focus();
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    const formData = new FormData(form);
+    formData.set("form-name", "enquiry");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      status.textContent = "Thanks — your enquiry was sent. I’ll reply as soon as I can.";
+      form.reset();
+    } catch (error) {
+      const fallback = isRealValue(config.whatsappNumber, "whatsapp")
+        ? `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(
+            "Hello Tuoyo, I tried to send a website enquiry.",
+          )}`
+        : null;
+      status.textContent = "The enquiry could not be sent.";
+      if (fallback) {
+        const link = document.createElement("a");
+        link.href = fallback;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = " Send it on WhatsApp instead.";
+        status.append(link);
+      }
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send enquiry <svg class="i"><use href="#ar"></use></svg>';
+    }
+  });
+}
+
+function init() {
+  if (!config) {
+    console.warn("SITE_CONFIG could not be loaded.");
     return;
   }
-  fm.textContent =
-    "Demo only: nothing was sent. In the live site this would reach you by email or WhatsApp.";
-  f.reset();
-});
+  document.documentElement.classList.add("js");
+  initHeader();
+  initProfilePhotos();
+  initScrollReveal();
+  initHeroParallax();
+  initTimeline();
+  initFaq();
+  initPreviewDialog();
+  initContactLinks();
+  initSocialLinks();
+  initContactForm();
+}
+
+init();

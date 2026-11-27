@@ -30,6 +30,40 @@
   align-items: center;
   gap: 10px;
 }
+.brand-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--g);
+  box-shadow: 0 0 0 2px rgba(244, 184, 28, 0.75);
+  color: var(--y);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+.brand-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+.brand-avatar img.is-missing {
+  display: none;
+}
+.mobile-menu__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font: 700 1.05rem var(--d);
+}
 .br b {
   width: 30px;
   height: 30px;
@@ -134,7 +168,8 @@
 }
 .mm .btn {
   margin-top: 20px;
-  align-self: flex-start;
+  align-self: stretch;
+  width: 100%;
   font: 700 1rem var(--b);
 }
 .hero {
@@ -926,6 +961,19 @@ input:user-invalid {
   font-size: 0.95rem;
   color: var(--mint);
   min-height: 1.5em;
+}
+.hidden-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.privacy-note {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--mint);
+  font-size: 0.82rem;
 }
 .ft {
   background: #07120d;
