@@ -37,18 +37,11 @@ Add Threads or TikTok in the `social` object in
 [assets/js/site-config.js](assets/js/site-config.js) if you want them. Networks left as
 `REPLACE_ME` are removed from the footer.
 
-## 5. Profile photo — [OWNER TO CONFIRM]
+## 5. Profile photo
 
-Save the photo as `/assets/img/tuoyo.jpg`.
-
-- Square crop
-- Face centred
-- At least 160 × 160 pixels
-- JPG format
-- Under 60 KB
-
-Until the file is supplied, the header displays a clean `TE` initials circle. If the
-photo fails to load, it automatically disappears and the initials remain.
+The header and mobile menu use `/assets/img/IMG_7381(1).jpg`. If you replace it later, update both
+image paths in [index.html](index.html). The `TE` initials remain as a fallback if the photo fails
+to load.
 
 ## 6. Final domain — [OWNER TO CONFIRM]
 
